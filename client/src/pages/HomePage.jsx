@@ -11,7 +11,7 @@ function HomePage() {
     try {
       setIsError(false);
       setIsLoading(true);
-      const results = await axios("http://localhost:4001/products");
+      const results = await axios.get("http://localhost:4001/products");
       setProducts(results.data.data);
       setIsLoading(false);
     } catch (error) {
