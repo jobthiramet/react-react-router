@@ -174,7 +174,7 @@ form h1 {
 
 /* general elements */
 
-button {
+.btn {
   cursor: pointer;
   background-color: var(--secondary-color);
   border-radius: 30px;

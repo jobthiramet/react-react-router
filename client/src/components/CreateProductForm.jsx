@@ -53,7 +53,9 @@ function CreateProductForm() {
         </label>
       </div>
       <div className="form-actions">
-        <button type="submit">Create</button>
+        <button className="btn" type="submit">
+          Create
+        </button>
       </div>
     </form>
   );

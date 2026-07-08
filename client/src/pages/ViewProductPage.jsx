@@ -8,7 +8,9 @@ function ViewProductPage() {
         <h2>Product Title</h2>
         <p>Content</p>
       </div>
-      <Link to="/">Back to Home</Link>
+      <Link className="btn" to="/">
+        Back to Home
+      </Link>
     </div>
   );
 }

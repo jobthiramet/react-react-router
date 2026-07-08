@@ -53,7 +53,9 @@ function EditProductForm() {
         </label>
       </div>
       <div className="form-actions">
-        <button type="submit">Update</button>
+        <button className="btn" type="submit">
+          Update
+        </button>
       </div>
     </form>
   );

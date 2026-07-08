@@ -19,6 +19,17 @@ function HomePage() {
     }
   };
 
+  const deleteProduct = async (productId) => {
+    try {
+      const results = await axios.delete(
+        `http://localhost:4001/products/${productId}`,
+      );
+      setProducts(products.filter((product) => product.id !== productId));
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   useEffect(() => {
     getProducts();
   }, []);
@@ -26,7 +37,9 @@ function HomePage() {
     <div>
       <div className="app-wrapper">
         <h1 className="app-title">Products</h1>
-        <Link to="/product/create">Create Product</Link>
+        <Link className="btn" to="/product/create">
+          Create Product
+        </Link>
       </div>
       <div className="product-list">
         {products.map((product) => {
@@ -45,12 +58,27 @@ function HomePage() {
                 <h2>Product price: {product.price}</h2>
                 <p>Product description: {product.description} </p>
                 <div className="product-actions">
-                  <Link to={`/product/${product.id}`}>View</Link>
-                  <Link to={`/product/edit/${product.id}`}>Edit</Link>
+                  <Link
+                    className="view-button btn"
+                    to={`/product/${product.id}`}
+                  >
+                    View
+                  </Link>
+                  <Link
+                    className="edit-button btn"
+                    to={`/product/edit/${product.id}`}
+                  >
+                    Edit
+                  </Link>
                 </div>
               </div>
 
-              <button className="delete-button">x</button>
+              <button
+                className="delete-button"
+                onClick={() => deleteProduct(product.id)}
+              >
+                x
+              </button>
             </div>
           );
         })}
